@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofu 🤍</title>
+
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  background:black;
+  color:white;
+  font-family:system-ui,Segoe UI,Roboto,Arial;
+  overflow:hidden;
+}
+
+.stage{
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+h1{color:#ff6fae;font-size:36px;margin:0}
+h2{color:#ff9fcf;margin:10px 0 30px}
+
+/* FOTOS */
+.photos{
+  display:flex;
+  gap:30px;
+  z-index:5;
+}
+.photo{
+  width:160px;
+  height:160px;
+  border-radius:16px;
+  overflow:hidden;
+  border:4px solid #ff6fae;
+  box-shadow:0 0 22px rgba(255,111,174,.7);
+  position:relative;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* LLUVIA */
+.drop{
+  position:absolute;
+  top:-10vh;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:10;
+}
+
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(720deg)}
+}
+
+/* CORAZONES DESDE FOTOS */
+.heart{
+  position:absolute;
+  animation:heartUp 1.8s ease-out forwards;
+}
+@keyframes heartUp{
+  to{transform:translateY(-70px) scale(1.6);opacity:0}
+}
+
+/* MENSAJE SECRETO */
+.secret{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.5s;
+  z-index:99;
+}
+.secret.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.secret p{
+  font-size:20px;
+  line-height:1.6;
+  color:#ff9fcf;
+}
+</style>
+</head>
+
+<body>
+<div class="stage" id="stage">
+  <h1>Sofu</h1>
+  <h2>Te amo y te extraño 🤍</h2>
+
+  <div class="photos">
+    <div class="photo"><img src="foto1.jpg"></div>
+    <div class="photo"><img src="foto2.jpg"></div>
+  </div>
+</div>
+
+<!-- MENSAJE SECRETO -->
+<div class="secret" id="secret">
+  <p>
+    Te amo bot, perdon por lo del otro dia no se va a volver a repetir nunca mas.<br><br>
+    te mando flores asi por q nose como mandartelas a y puse dos fotos epicas y ,<br>
+    como me dijiste que te de tu espacio te mando esto espero que te guste.<br><br>
+    <strong>TE AMO SOOOOFU PERI 🤍</strong>
+  </p>
+</div>
+
+<script>
+const stage=document.getElementById("stage");
+const secret=document.getElementById("secret");
+
+const flowers=["🌸","🌺","🌷","🌹","💐"];
+let wind=0;
+
+/* LLUVIA DE FLORES */
+setInterval(()=>{
+  const d=document.createElement("div");
+  d.className="drop";
+  d.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=(20+Math.random()*35)+"px";
+  d.style.animationDuration=(6+Math.random()*8)+"s";
+  stage.appendChild(d);
+  setTimeout(()=>d.remove(),15000);
+},140);
+
+/* LLUVIA DE CORAZONES BLANCOS */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="drop";
+  h.textContent="🤍";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*25)+"px";
+  h.style.animationDuration=(5+Math.random()*6)+"s";
+  stage.appendChild(h);
+  setTimeout(()=>h.remove(),12000);
+},500);
+
+/* VIENTO */
+setInterval(()=>{
+  wind=Math.sin(Date.now()/3000)*20;
+  document.querySelectorAll(".drop").forEach(d=>{
+    d.style.transform=`translateX(${wind}px)`;
+  });
+},200);
+
+/* CORAZONES AL TOCAR FOTOS */
+document.querySelectorAll(".photo").forEach(photo=>{
+  photo.addEventListener("click",()=>{
+    for(let i=0;i<10;i++){
+      const h=document.createElement("div");
+      h.className="heart";
+      h.textContent="❤️";
+      h.style.left=Math.random()*photo.clientWidth+"px";
+      h.style.top=Math.random()*photo.clientHeight+"px";
+      photo.appendChild(h);
+      setTimeout(()=>h.remove(),1800);
+    }
+  });
+});
+
+/* MENSAJE SECRETO — CELU + PC */
+let timer;
+function startSecret(){
+  timer=setTimeout(()=>secret.classList.add("show"),3000);
+}
+function stopSecret(){
+  clearTimeout(timer);
+}
+
+document.body.addEventListener("touchstart",startSecret);
+document.body.addEventListener("touchend",stopSecret);
+document.body.addEventListener("mousedown",startSecret);
+document.body.addEventListener("mouseup",stopSecret);
+
+secret.addEventListener("click",()=>secret.classList.remove("show"));
+</script>
+</body>
+</html>
