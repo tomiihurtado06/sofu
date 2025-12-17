@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofu 🤍</title>
+<title>Sofu ❤️</title>
 
 <style>
 html,body{
@@ -13,6 +13,9 @@ html,body{
   color:white;
   font-family:system-ui,Segoe UI,Roboto,Arial;
   overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
 }
 
 .stage{
@@ -42,11 +45,13 @@ h2{color:#ff9fcf;margin:10px 0 30px}
   border:4px solid #ff6fae;
   box-shadow:0 0 22px rgba(255,111,174,.7);
   position:relative;
+  touch-action:manipulation;
 }
 .photo img{
   width:100%;
   height:100%;
   object-fit:cover;
+  pointer-events:none;
 }
 
 /* LLUVIA */
@@ -75,7 +80,7 @@ h2{color:#ff9fcf;margin:10px 0 30px}
 .secret{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.95);
+  background:rgba(0,0,0,.96);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -83,7 +88,7 @@ h2{color:#ff9fcf;margin:10px 0 30px}
   text-align:center;
   opacity:0;
   pointer-events:none;
-  transition:.5s;
+  transition:.4s;
   z-index:99;
 }
 .secret.show{
@@ -94,6 +99,7 @@ h2{color:#ff9fcf;margin:10px 0 30px}
   font-size:20px;
   line-height:1.6;
   color:#ff9fcf;
+  max-width:600px;
 }
 </style>
 </head>
@@ -101,7 +107,7 @@ h2{color:#ff9fcf;margin:10px 0 30px}
 <body>
 <div class="stage" id="stage">
   <h1>Sofu</h1>
-  <h2>Te amo y te extraño 🤍</h2>
+  <h2>Te amo y te extraño 💖</h2>
 
   <div class="photos">
     <div class="photo"><img src="foto1.jpg"></div>
@@ -112,10 +118,10 @@ h2{color:#ff9fcf;margin:10px 0 30px}
 <!-- MENSAJE SECRETO -->
 <div class="secret" id="secret">
   <p>
-    Te amo bot, perdon por lo del otro dia no se va a volver a repetir nunca mas.<br><br>
-    te mando flores asi por q nose como mandartelas a y puse dos fotos epicas y ,<br>
-    como me dijiste que te de tu espacio te mando esto espero que te guste.<br><br>
-    <strong>TE AMO SOOOOFU PERI 🤍</strong>
+    Te amo bot, dejame demostrarte que cambié de verdad.<br><br>
+    Yo sé que puedo tener errores todavía,<br>
+    pero se van a ir yendo de a poco.<br><br>
+    <strong>TE AMO SOOOOFU PERI ❤️</strong>
   </p>
 </div>
 
@@ -160,7 +166,8 @@ setInterval(()=>{
 
 /* CORAZONES AL TOCAR FOTOS */
 document.querySelectorAll(".photo").forEach(photo=>{
-  photo.addEventListener("click",()=>{
+  photo.addEventListener("click",(e)=>{
+    e.preventDefault();
     for(let i=0;i<10;i++){
       const h=document.createElement("div");
       h.className="heart";
@@ -173,16 +180,17 @@ document.querySelectorAll(".photo").forEach(photo=>{
   });
 });
 
-/* MENSAJE SECRETO — CELU + PC */
+/* MENSAJE SECRETO — SIN SELECCIÓN */
 let timer;
-function startSecret(){
+function startSecret(e){
+  e.preventDefault();
   timer=setTimeout(()=>secret.classList.add("show"),3000);
 }
 function stopSecret(){
   clearTimeout(timer);
 }
 
-document.body.addEventListener("touchstart",startSecret);
+document.body.addEventListener("touchstart",startSecret,{passive:false});
 document.body.addEventListener("touchend",stopSecret);
 document.body.addEventListener("mousedown",startSecret);
 document.body.addEventListener("mouseup",stopSecret);
@@ -191,3 +199,5 @@ secret.addEventListener("click",()=>secret.classList.remove("show"));
 </script>
 </body>
 </html>
+
+
