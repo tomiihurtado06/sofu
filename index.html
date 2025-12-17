@@ -18,6 +18,10 @@ html,body{
   -webkit-touch-callout:none;
 }
 
+*{
+  -webkit-tap-highlight-color: transparent;
+}
+
 .stage{
   position:relative;
   height:100vh;
@@ -29,7 +33,7 @@ html,body{
 }
 
 h1{color:#ff6fae;font-size:36px;margin:0}
-h2{color:#ff9fcf;margin:10px 0 30px}
+h2{color:#ff9fcf;margin:10px 0 20px}
 
 /* FOTOS */
 .photos{
@@ -38,8 +42,8 @@ h2{color:#ff9fcf;margin:10px 0 30px}
   z-index:5;
 }
 .photo{
-  width:160px;
-  height:160px;
+  width:150px;
+  height:150px;
   border-radius:16px;
   overflow:hidden;
   border:4px solid #ff6fae;
@@ -52,6 +56,15 @@ h2{color:#ff9fcf;margin:10px 0 30px}
   height:100%;
   object-fit:cover;
   pointer-events:none;
+}
+
+/* TEXTO INSTRUCTIVO */
+.hint{
+  margin-top:18px;
+  font-size:14px;
+  color:#cccccc;
+  opacity:.85;
+  letter-spacing:.5px;
 }
 
 /* LLUVIA */
@@ -113,19 +126,26 @@ h2{color:#ff9fcf;margin:10px 0 30px}
     <div class="photo"><img src="foto1.jpg"></div>
     <div class="photo"><img src="foto2.jpg"></div>
   </div>
+
+  <div class="hint">
+    Mantener presionado para ver el mensaje 🤍
+  </div>
 </div>
 
-<!-- MENSAJE SECRETO -->
 <div class="secret" id="secret">
   <p>
-    Te amo bot, perdon por lo del otro dia no se va repetir nunca mas.<br><br>
-    te mando flores por aca ejejeej y puse fotos epicas,<br>
-    te extraño mucho, espero que te guste jejejeej.<br><br>
+    Te amo bot, perdón por lo del otro día, no se va a repetir nunca más.<br><br>
+    Te mando flores por acá jejeje y puse fotos épicas.<br>
+    Te extraño mucho, espero que te guste 🤍<br><br>
     <strong>TE AMO SOOOOFU PERI 🤍</strong>
   </p>
 </div>
 
 <script>
+/* BLOQUEO TOTAL DE SELECCIÓN Y MENÚ */
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+
 const stage=document.getElementById("stage");
 const secret=document.getElementById("secret");
 
@@ -164,10 +184,9 @@ setInterval(()=>{
   });
 },200);
 
-/* CORAZONES AL TOCAR FOTOS */
+/* CORAZONES DESDE LAS FOTOS */
 document.querySelectorAll(".photo").forEach(photo=>{
-  photo.addEventListener("click",(e)=>{
-    e.preventDefault();
+  photo.addEventListener("click",()=>{
     for(let i=0;i<10;i++){
       const h=document.createElement("div");
       h.className="heart";
@@ -180,7 +199,7 @@ document.querySelectorAll(".photo").forEach(photo=>{
   });
 });
 
-/* MENSAJE SECRETO — SIN SELECCIÓN */
+/* MENSAJE SECRETO */
 let timer;
 function startSecret(e){
   e.preventDefault();
@@ -199,8 +218,4 @@ secret.addEventListener("click",()=>secret.classList.remove("show"));
 </script>
 </body>
 </html>
-
-
-
-
 
